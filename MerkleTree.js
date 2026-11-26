@@ -68,7 +68,17 @@ class MerkleTree {
 
 
 function verifyProof(proof, nodeHash, rootHash) {
-    // TODO Verify proof chain
+    let hash = nodeHash;
+
+    for (const item of proof) {
+        if (item.left) {
+            hash = concatHashes(item.hash, hash);
+        } else {
+            hash = concatHashes(hash, item.hash);
+        }
+    }
+
+    return hash === rootHash;
 }
 
 
